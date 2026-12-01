@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ala Qué Rico · Alitas broaster en Palma de Mallorca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#FFC72C;--ink:#2A1408;--red:#D7261E;--card:#FFF3CF;--line:#2A1408;--onred:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1408;--ink:#FFE9A8;--red:#FF5A3C;--card:#3B2012;--line:#FFC72C;--onred:#2A1408}}
+:root[data-theme="dark"]{--bg:#2A1408;--ink:#FFE9A8;--red:#FF5A3C;--card:#3B2012;--line:#FFC72C;--onred:#2A1408}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bagel Fat One","Arial Black",system-ui,sans-serif;font-weight:400;margin:0;line-height:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.hero{padding:44px 0 36px}
+.hero h1{font-size:clamp(3.2rem,13vw,8rem);letter-spacing:-.02em;color:var(--red);text-shadow:4px 4px 0 var(--line)}
+.hero p{max-width:34em;font-size:1.15rem;margin:18px 0 0}
+.badge{display:inline-block;margin-top:20px;padding:8px 14px;border:2px solid var(--line);border-radius:999px;font-weight:700}
+.badge.open{background:var(--red);color:var(--onred)}
+section{padding:28px 0}
+h2{font-size:2rem;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:5px 5px 0 var(--line)}
+.photo{aspect-ratio:4/3;background:repeating-linear-gradient(45deg,rgba(215,38,30,.14) 0 12px,transparent 12px 24px);display:grid;place-items:center;font-size:4rem;border-bottom:2px solid var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.price{font:400 1.7rem "Bagel Fat One",sans-serif;color:var(--red)}
+.item h3{font-size:1.5rem}
+.tag{font-weight:700}
+.desc{font-size:.92rem;margin:0}
+fieldset{border:0;padding:0;margin:4px 0 0}
+legend{font-weight:700;font-size:.85rem;padding:0;margin-bottom:4px}
+.salsas{display:flex;flex-wrap:wrap;gap:6px}
+.salsas label{position:relative}
+.salsas input{position:absolute;opacity:0}
+.salsas span{display:inline-block;padding:8px 14px;border:2px solid var(--line);border-radius:999px;font-size:.85rem;cursor:pointer}
+.salsas input:checked+span{background:var(--ink);color:var(--bg)}
+.salsas input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.hint{font-size:.8rem;min-height:1.2em}
+button{font:inherit;cursor:pointer}
+.add{margin-top:auto;background:var(--red);color:var(--onred);border:2px solid var(--line);border-radius:12px;padding:13px;font-weight:700}
+.add:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#cartBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border:2px solid var(--line);border-radius:999px;padding:12px 20px;font-weight:700;z-index:5;box-shadow:4px 4px 0 var(--red)}
+aside{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--card);border-left:3px solid var(--line);z-index:10;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
+aside.show{transform:none}
+.lines{flex:1;overflow:auto;margin:12px 0}
+.line{border-bottom:1px dashed var(--line);padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.line small{grid-column:1/-1}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.total{display:flex;justify-content:space-between;font:400 1.6rem "Bagel Fat One",sans-serif;margin:8px 0}
+input[type=text],textarea{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px}
+.send{background:#25D366;color:#073B1A;border:2px solid var(--line);border-radius:12px;padding:13px;font-weight:700;width:100%}
+.send:disabled{opacity:.5;cursor:not-allowed}
+.close{background:none;border:0;color:var(--ink);font-size:1.6rem;float:right}
+.empty{padding:20px 0}
+footer{padding:30px 0 90px;border-top:2px solid var(--line);margin-top:20px}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
+@media (max-width:599px){
+.wrap{padding:0 14px}
+header.hero{padding:28px 0 24px}
+.hero p{font-size:1rem}
+h2{font-size:1.6rem}
+.grid{grid-template-columns:1fr}
+.item{box-shadow:4px 4px 0 var(--line)}
+.photo{aspect-ratio:16/9;font-size:3rem}
+#cartBtn{left:14px;right:14px;text-align:center;box-shadow:3px 3px 0 var(--red)}
+aside{width:100%;border-left:0}
+footer{padding-bottom:100px}
+}
+@media (min-width:600px) and (max-width:1023px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){
+body{padding-right:400px}
+aside{width:400px;transform:none;transition:none}
+#cartBtn,.close{display:none}
+footer{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>ALA QUÉ RICO</h1>
+<p>En Ala Qué Rico hacemos las alitas que te van a enamorar. Crujientes por fuera, jugosas por dentro y con ese sabor que hace que repitas. Hechas con mucho amor en Palma de Mallorca.</p>
+<span class="badge" id="estado">Jueves a domingo, de 17:00 a 22:00</span>
+</div></header>
+
+<main class="wrap">
+<section aria-labelledby="t-menu">
+<h2 id="t-menu">Nuestras alitas</h2>
+<div class="grid" id="menu"></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<strong>Ala Qué Rico</strong> · Palma de Mallorca · Jueves a domingo, de 17:00 a 22:00 · Pedidos por WhatsApp +34 600 467 598
+</div></footer>
+
+<button id="cartBtn" aria-label="Abrir carrito">Carrito (<span id="count">0</span>) · <span id="miniTotal">0,00 €</span></button>
+
+<aside id="cart" aria-label="Carrito de compras" aria-hidden="true">
+<button class="close" id="closeCart" aria-label="Cerrar carrito">×</button>
+<h2>Tu pedido</h2>
+<div class="lines" id="lines"></div>
+<div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+<input type="text" id="nombre" placeholder="Tu nombre" autocomplete="name">
+<textarea id="notas" rows="2" placeholder="Notas (alergias, hora de recogida, dirección…)"></textarea>
+<button class="send" id="send" disabled>Enviar pedido por WhatsApp</button>
+</aside>
+
+<script>
+const WHATSAPP="34600467598";
+// Para poner fotos reales: pega la ruta o el enlace de cada foto en "foto" (ej. foto:"alitas6.jpg").
+const SALSAS=["BBQ","Picante","Miel y mostaza","Ajo","Teriyaki","Barbacoa ahumada"];
+const PRODUCTOS=[
+{id:"a6",n:6,precio:8,frase:"Para un antojo rápido.",desc:"6 alitas broaster crujientes con patatas crujientes y 1 salsa a elegir.",max:1,foto:""},
+{id:"a12",n:12,precio:14.9,frase:"Para compartir… o no.",desc:"12 alitas broaster con patatas crujientes, 2 salsas a elegir y puedes combinar 2 sabores.",max:2,foto:""},
+{id:"a15",n:15,precio:17.9,frase:"Para los que quieren un poquito más.",desc:"15 alitas broaster con patatas crujientes, salsas a elegir y puedes combinar 2 sabores.",max:2,foto:""},
+{id:"a20",n:20,precio:22.9,frase:"La de la familia.",desc:"20 alitas broaster con patatas crujientes, salsas a elegir y puedes combinar hasta 3 sabores. Perfecta para compartir.",max:3,foto:""}
+];
+const eur=v=>v.toLocaleString("es-ES",{style:"currency",currency:"EUR"});
+let cart=[];
+const $=id=>document.getElementById(id);
+
+// Catálogo
+$("menu").innerHTML=PRODUCTOS.map(p=>`
+<article class="item" data-id="${p.id}">
+ <div class="photo">${p.foto?`<img src="${p.foto}" alt="${p.n} alitas broaster">`:"🍗"}</div>
+ <div class="body">
+  <h3>${p.n} Alitas</h3>
+  <div class="price">${eur(p.precio)}</div>
+  <p class="desc"><span class="tag">${p.frase}</span> ${p.desc}</p>
+  <fieldset><legend>Elige hasta ${p.max} ${p.max>1?"salsas":"salsa"}</legend>
+   <div class="salsas">${SALSAS.map(s=>`<label><input type="checkbox" value="${s}"><span>${s}</span></label>`).join("")}</div>
+  </fieldset>
+  <div class="hint" aria-live="polite"></div>
+  <button class="add">Añadir al carrito</button>
+ </div>
+</article>`).join("");
+
+document.querySelectorAll(".item").forEach(el=>{
+ const p=PRODUCTOS.find(x=>x.id===el.dataset.id), hint=el.querySelector(".hint");
+ const boxes=[...el.querySelectorAll("input")];
+ boxes.forEach(b=>b.addEventListener("change",()=>{
+  const sel=boxes.filter(x=>x.checked);
+  if(sel.length>p.max){b.checked=false;hint.textContent=`Máximo ${p.max} ${p.max>1?"salsas":"salsa"} en este pedido.`}else hint.textContent="";
+ }));
+ el.querySelector(".add").addEventListener("click",()=>{
+  const sel=boxes.filter(x=>x.checked).map(x=>x.value);
+  if(!sel.length){hint.textContent="Elige al menos una salsa.";return}
+  const key=p.id+"|"+sel.join(",");
+  const ex=cart.find(c=>c.key===key);
+  if(ex)ex.qty++;else cart.push({key,p,sel,qty:1});
+  boxes.forEach(x=>x.checked=false);hint.textContent="Añadido al carrito.";
+  render();
+ });
+});
+
+// Carrito
+function total(){return cart.reduce((s,c)=>s+c.p.precio*c.qty,0)}
+function render(){
+ const n=cart.reduce((s,c)=>s+c.qty,0);
+ $("count").textContent=n;$("miniTotal").textContent=eur(total());$("total").textContent=eur(total());
+ $("send").disabled=!n;
+ $("lines").innerHTML=n?cart.map((c,i)=>`
+  <div class="line"><strong>${c.p.n} Alitas</strong><span>${eur(c.p.precio*c.qty)}</span>
+  <small>Salsas: ${c.sel.join(", ")}</small>
+  <div class="qty"><button data-i="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${c.qty}</span><button data-i="${i}" data-d="1" aria-label="Añadir uno">+</button></div></div>`).join(""):`<p class="empty">Tu carrito está vacío. Elige tus alitas y sus salsas.</p>`;
+}
+$("lines").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-i]");if(!b)return;
+ const c=cart[+b.dataset.i];c.qty+=+b.dataset.d;
+ if(c.qty<=0)cart.splice(+b.dataset.i,1);render();
+});
+const mq=matchMedia("(min-width:1024px)");
+function toggle(open){$("cart").classList.toggle("show",open);$("cart").setAttribute("aria-hidden",mq.matches?"false":String(!open));if(open&&!mq.matches)$("closeCart").focus()}
+mq.addEventListener("change",()=>toggle(false));toggle(false);
+$("cartBtn").onclick=()=>toggle(true);$("closeCart").onclick=()=>toggle(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false)});
+
+// WhatsApp
+$("send").onclick=()=>{
+ let m="Hola, quiero hacer un pedido en Ala Qué Rico:\n\n";
+ cart.forEach(c=>{m+=`• ${c.qty} x ${c.p.n} Alitas (${c.sel.join(" + ")}) — ${eur(c.p.precio*c.qty)}\n`});
+ m+=`\nTotal: ${eur(total())}`;
+ const nombre=$("nombre").value.trim(),notas=$("notas").value.trim();
+ if(nombre)m+=`\nNombre: ${nombre}`;
+ if(notas)m+=`\nNotas: ${notas}`;
+ window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(m)}`,"_blank","noopener");
+};
+
+// Horario (hora de Mallorca)
+(function(){
+ const f=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Madrid",weekday:"short",hour:"numeric",hour12:false}).formatToParts(new Date());
+ const d=f.find(x=>x.type==="weekday").value,h=+f.find(x=>x.type==="hour").value%24;
+ const abierto=["Thu","Fri","Sat","Sun"].includes(d)&&h>=17&&h<22,el=$("estado");
+ el.textContent=abierto?"Abierto ahora · hasta las 22:00":"Cerrado ahora · Jueves a domingo, de 17:00 a 22:00";
+ if(abierto)el.classList.add("open");
+})();
+render();
+</script>
+</body>
+</html>
